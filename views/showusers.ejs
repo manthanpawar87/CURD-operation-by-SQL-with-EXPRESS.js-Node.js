@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>all users</title>
+    <style>
+        table, th, td {
+            border: 2px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+     <form method="get" action="/users/new">
+        <button>add new user</button>
+        </form>
+        <hr>
+    <table>
+        <tr>
+            <th>id</th>
+            <th>email</th>
+            <th>username</th>
+        </tr>
+        <% for(user of users){ %>
+            <tr>
+                <td><%= user.id %></td>
+                <td><%= user.email %></td>
+                <td><%= user.username %></td>
+                <td>
+                <form method="get" action="/user/<%= user.id %>/edit">
+                    <button>Show user</button>
+                </form></td>
+                <td>
+                    <!-- <a href="http://localhost:8080/user/<%= user.id %>/delete">delete user</a> -->
+                <form method="get" action="/user/<%= user.id %>/delete">
+                    <button>delete user</button>
+                </form>
+                </td>
+                </tr>
+      <%  } %>
+    </table>
+    
+</body>
+</html>
